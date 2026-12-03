@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+data/*.db
+data/*.db*
+!data/.gitkeep
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+._*

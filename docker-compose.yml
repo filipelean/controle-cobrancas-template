@@ -1,0 +1,17 @@
+services:
+  cobranca-app:
+    build: .
+    container_name: cobranca-app-1
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8093:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - DB_PATH=${DB_PATH:-/app/data/app.db}
+      - ADMIN_USER=${ADMIN_USER:-admin}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-changeme}
+      - APP_SECRET=${APP_SECRET:-change-me-in-production}
+      - USER1_PASSWORD=${USER1_PASSWORD:-demo123}
+      - USER2_PASSWORD=${USER2_PASSWORD:-demo123}
+      - BOT_API_TOKEN=${BOT_API_TOKEN:-}
